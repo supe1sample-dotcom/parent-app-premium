@@ -1,42 +1,32 @@
 package com.example
 
+import android.graphics.Color as AndroidColor
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.DirectionsBus
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.data.model.ThemeMode
+import com.example.ui.screens.AddStudentScreen
 import com.example.ui.screens.AttendanceScreen
 import com.example.ui.screens.BusDetailsScreen
 import com.example.ui.screens.HomeScreen
+import com.example.ui.screens.LoginScreen
+import com.example.ui.screens.NotificationSettingsScreen
 import com.example.ui.screens.NotificationsScreen
 import com.example.ui.screens.SettingsScreen
 import com.example.ui.screens.StopSelectionScreen
@@ -49,147 +39,189 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(AndroidColor.TRANSPARENT)
+        )
         setContent {
-            SafeRideParentTheme {
-                val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-                var currentRoute by remember { mutableStateOf("home") }
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+            val systemDark = isSystemInDarkTheme()
+            val isDarkTheme = when (uiState.themeMode) {
+                ThemeMode.SYSTEM -> systemDark
+                ThemeMode.LIGHT -> false
+                ThemeMode.DARK -> true
+            }
+
+            LaunchedEffect(uiState.isSignedOut, isDarkTheme) {
+                val statusStyle = if (uiState.isSignedOut && !isDarkTheme) {
+                    SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT)
+                } else {
+                    SystemBarStyle.dark(AndroidColor.TRANSPARENT)
+                }
+                val navStyle = if (isDarkTheme) {
+                    SystemBarStyle.dark(AndroidColor.TRANSPARENT)
+                } else {
+                    SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT)
+                }
+                enableEdgeToEdge(statusBarStyle = statusStyle, navigationBarStyle = navStyle)
+            }
+
+            SafeRideParentTheme(themeMode = uiState.themeMode) {
+                var currentRoute by rememberSaveable { mutableStateOf("home") }
+
+                val navigateTo = remember {
+                    { route: String -> currentRoute = route }
+                }
+
+                val phoneLast4 = remember(uiState.parentPhone) {
+                    uiState.parentPhone.filter { it.isDigit() }.takeLast(4).ifBlank { "3210" }
+                }
 
                 if (uiState.isSignedOut) {
-                    SignedOutScreen(onSignIn = { viewModel.signInDemo() })
+                    LoginScreen(
+                        maskedPhoneLast4 = phoneLast4,
+                        onLogin = { schoolCode, admissionNumber ->
+                            currentRoute = "home"
+                            viewModel.login(schoolCode, admissionNumber)
+                        }
+                    )
                 } else {
-                    val selectedChild = uiState.getChild(uiState.selectedChildId)
-                    val attendanceRecords = uiState.attendanceByChild[uiState.attendanceChildId] ?: emptyList()
-
-                    when (currentRoute) {
-                        "home" -> HomeScreen(
-                            unreadCount = uiState.unreadNotificationCount,
-                            activeBusCount = uiState.activeBusCount,
-                            nextArrivalMinutes = uiState.nextArrivalMinutes,
-                            children = uiState.children,
-                            onSelectChild = { childId -> viewModel.selectChild(childId) },
-                            onNavigate = { route -> currentRoute = route }
-                        )
-                        "bus_details" -> BusDetailsScreen(
-                            child = selectedChild,
-                            unreadCount = uiState.unreadNotificationCount,
-                            isRefreshingEta = uiState.isRefreshingEta,
-                            onRefreshEta = { viewModel.refreshEta(selectedChild.id) },
-                            onNavigate = { route -> currentRoute = route }
-                        )
-                        "stop_selection" -> StopSelectionScreen(
-                            childName = selectedChild.name,
-                            currentSelectedStop = selectedChild.selectedStop,
-                            onSaveStop = { stopName ->
-                                viewModel.saveStopForChild(selectedChild.id, stopName)
-                                currentRoute = "bus_details"
-                            },
-                            onNavigate = { route -> currentRoute = route }
-                        )
-                        "attendance" -> AttendanceScreen(
-                            currentAttendanceChildId = uiState.attendanceChildId,
-                            attendanceRecords = attendanceRecords,
-                            isAttendanceLoading = uiState.isAttendanceLoading,
-                            unreadCount = uiState.unreadNotificationCount,
-                            onSelectChild = { childId -> viewModel.selectAttendanceChild(childId) },
-                            onNavigate = { route -> currentRoute = route }
-                        )
-                        "notifications" -> NotificationsScreen(
-                            notifications = uiState.notifications,
-                            unreadCount = uiState.unreadNotificationCount,
-                            onMarkAllRead = { viewModel.markAllNotificationsRead() },
-                            onClearAll = { viewModel.clearAllNotifications() },
-                            onRestoreSample = { viewModel.restoreSampleNotifications() },
-                            onOpenNotification = { notifId, childId ->
-                                viewModel.markNotificationRead(notifId)
-                                viewModel.selectChild(childId)
-                                currentRoute = "bus_details"
-                            },
-                            onNavigate = { route -> currentRoute = route }
-                        )
-                        "settings" -> SettingsScreen(
-                            childPrefsMap = uiState.prefsByChild,
-                            unreadCount = uiState.unreadNotificationCount,
-                            onTogglePref = { childId, prefKey -> viewModel.toggleNotificationPref(childId, prefKey) },
-                            onIntervalChange = { childId, mins -> viewModel.setNearStopInterval(childId, mins) },
-                            onLogOut = { viewModel.logOut() },
-                            onNavigate = { route -> currentRoute = route }
-                        )
+                    val selectedChild = remember(uiState.children, uiState.selectedChildId) {
+                        uiState.getChild(uiState.selectedChildId)
                     }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-fun SignedOutScreen(onSignIn: () -> Unit) {
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .padding(24.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        Surface(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(20.dp),
-            color = MaterialTheme.colorScheme.surfaceVariant,
-            shadowElevation = 8.dp
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(24.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
-                Surface(
-                    modifier = Modifier.size(56.dp),
-                    shape = RoundedCornerShape(16.dp),
-                    color = MaterialTheme.colorScheme.primary
-                ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Icon(
-                            imageVector = Icons.Default.DirectionsBus,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onPrimary,
-                            modifier = Modifier.size(28.dp)
-                        )
+                    val attendanceRecords = remember(uiState.attendanceByChild, uiState.attendanceChildId) {
+                        uiState.attendanceByChild[uiState.attendanceChildId].orEmpty()
                     }
-                }
 
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    Text(
-                        text = stringResource(R.string.app_name),
-                        style = MaterialTheme.typography.headlineLarge,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                    Text(
-                        text = stringResource(R.string.signed_out_notice),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = androidx.compose.ui.text.style.TextAlign.Center
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                Button(
-                    onClick = onSignIn,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(48.dp),
-                    shape = RoundedCornerShape(12.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
-                ) {
-                    Text(
-                        text = stringResource(R.string.sign_in_demo),
-                        style = MaterialTheme.typography.labelLarge
-                    )
+                    AnimatedContent(
+                        targetState = currentRoute,
+                        transitionSpec = {
+                            fadeIn(animationSpec = tween(180)) togetherWith fadeOut(animationSpec = tween(140))
+                        },
+                        label = "screen_transition"
+                    ) { route ->
+                        when (route) {
+                            "home" -> HomeScreen(
+                                unreadCount = uiState.unreadNotificationCount,
+                                activeBusCount = uiState.activeBusCount,
+                                nextArrivalMinutes = uiState.nextArrivalMinutes,
+                                children = uiState.children,
+                                isRefreshing = uiState.isRefreshingHome,
+                                onRefreshAll = viewModel::refreshAllEtas,
+                                onSelectChild = viewModel::selectChild,
+                                onSelectStopClick = { childId ->
+                                    viewModel.selectChild(childId)
+                                    currentRoute = "stop_selection"
+                                },
+                                onNavigate = navigateTo
+                            )
+                            "bus_details" -> if (selectedChild != null) {
+                                BusDetailsScreen(
+                                    children = uiState.children,
+                                    child = selectedChild,
+                                    simulationPositions = viewModel.busSimulationPositions,
+                                    unreadCount = uiState.unreadNotificationCount,
+                                    isRefreshingEta = uiState.isRefreshingEta,
+                                    isSimulationPaused = uiState.isSimulationPaused,
+                                    lastSavedStopName = uiState.lastSavedStopName,
+                                    onConsumeSavedStopFeedback = viewModel::clearSavedStopFeedback,
+                                    onSelectChild = viewModel::selectChild,
+                                    onRefreshEta = { viewModel.refreshEta(selectedChild.id) },
+                                    onToggleSimulationPaused = viewModel::toggleSimulationPaused,
+                                    onNavigate = navigateTo
+                                )
+                            } else {
+                                HomeScreen(
+                                    unreadCount = uiState.unreadNotificationCount,
+                                    activeBusCount = uiState.activeBusCount,
+                                    nextArrivalMinutes = uiState.nextArrivalMinutes,
+                                    children = uiState.children,
+                                    isRefreshing = uiState.isRefreshingHome,
+                                    onRefreshAll = viewModel::refreshAllEtas,
+                                    onSelectChild = viewModel::selectChild,
+                                    onSelectStopClick = { childId ->
+                                        viewModel.selectChild(childId)
+                                        currentRoute = "stop_selection"
+                                    },
+                                    onNavigate = navigateTo
+                                )
+                            }
+                            "stop_selection" -> if (selectedChild != null) {
+                                StopSelectionScreen(
+                                    currentSelectedStop = selectedChild.selectedStop,
+                                    onSaveStop = { stopName ->
+                                        viewModel.saveStopForChild(selectedChild.id, stopName)
+                                        currentRoute = "bus_details"
+                                    },
+                                    onNavigate = navigateTo
+                                )
+                            } else {
+                                HomeScreen(
+                                    unreadCount = uiState.unreadNotificationCount,
+                                    activeBusCount = uiState.activeBusCount,
+                                    nextArrivalMinutes = uiState.nextArrivalMinutes,
+                                    children = uiState.children,
+                                    isRefreshing = uiState.isRefreshingHome,
+                                    onRefreshAll = viewModel::refreshAllEtas,
+                                    onSelectChild = viewModel::selectChild,
+                                    onSelectStopClick = { childId ->
+                                        viewModel.selectChild(childId)
+                                        currentRoute = "stop_selection"
+                                    },
+                                    onNavigate = navigateTo
+                                )
+                            }
+                            "attendance" -> AttendanceScreen(
+                                children = uiState.children,
+                                currentAttendanceChildId = uiState.attendanceChildId,
+                                attendanceRecords = attendanceRecords,
+                                isAttendanceLoading = uiState.isAttendanceLoading,
+                                unreadCount = uiState.unreadNotificationCount,
+                                onSelectChild = viewModel::selectAttendanceChild,
+                                onNavigate = navigateTo
+                            )
+                            "notifications" -> NotificationsScreen(
+                                children = uiState.children,
+                                notifications = uiState.notifications,
+                                unreadCount = uiState.unreadNotificationCount,
+                                onMarkAllRead = viewModel::markAllNotificationsRead,
+                                onMarkRead = viewModel::markNotificationRead,
+                                onDismissNotification = viewModel::dismissNotification,
+                                onClearAll = viewModel::clearAllNotifications,
+                                onUndoClear = viewModel::undoClearNotifications,
+                                onRestoreSample = viewModel::restoreSampleNotifications,
+                                onOpenNotification = { notifId, childId ->
+                                    viewModel.markNotificationRead(notifId)
+                                    viewModel.selectChild(childId)
+                                    currentRoute = "bus_details"
+                                },
+                                onNavigate = navigateTo
+                            )
+                            "settings" -> SettingsScreen(
+                                parentPhone = uiState.parentPhone,
+                                themeMode = uiState.themeMode,
+                                unreadCount = uiState.unreadNotificationCount,
+                                lastAddedStudentName = uiState.lastAddedStudentName,
+                                onConsumeAddedStudentFeedback = viewModel::clearAddedStudentFeedback,
+                                onThemeModeChange = viewModel::setThemeMode,
+                                onOpenNotificationSettings = { currentRoute = "notification_settings" },
+                                onOpenAddStudent = { currentRoute = "add_student" },
+                                onLogOut = viewModel::logOut,
+                                onNavigate = navigateTo
+                            )
+                            "add_student" -> AddStudentScreen(
+                                maskedPhoneLast4 = phoneLast4,
+                                onAddStudent = viewModel::addStudentByVerification,
+                                onNavigate = navigateTo
+                            )
+                            "notification_settings" -> NotificationSettingsScreen(
+                                children = uiState.children,
+                                childPrefsMap = uiState.prefsByChild,
+                                onTogglePref = viewModel::toggleNotificationPref,
+                                onIntervalChange = viewModel::setNearStopInterval,
+                                onNavigate = navigateTo
+                            )
+                        }
+                    }
                 }
             }
         }
