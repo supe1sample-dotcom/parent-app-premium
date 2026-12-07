@@ -1,0 +1,328 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — SafeRide Parent</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d3e620700bce33b3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#173B57',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#E8F2FF',
+        'secondary': '#2776A3',
+        'on-secondary': '#FFFFFF',
+        'blue-bg': '#EFF6FF',
+        'surface': '#F4F7FA',
+        'on-surface': '#263746',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#263746',
+        'muted-text': '#627289',
+        'outline': '#DFE3EA',
+        'outline-strong': '#C2C7CE',
+        'success': '#12833C',
+        'success-bg': '#ECFDF5',
+        'warning': '#AB5E05',
+        'warning-bg': '#FFFBEB',
+        'error': '#D82525',
+        'error-bg': '#FEF2F2',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-card': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'touch-min': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'card-press': '180ms',
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'card-press': '0ms',
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'card-press': 'ease-out',
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-enter { animation: fadeSlideUp 220ms cubic-bezier(0.2, 0, 0, 1) both; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex justify-center">
+
+  <div class="w-full max-w-md min-h-screen bg-surface flex flex-col justify-between relative">
+    <!-- Top Header -->
+    <header class="bg-primary text-on-primary px-gutter-md pt-gutter-lg pb-gutter-lg rounded-b-2xl shadow-[0_8px_24px_rgba(23,59,87,0.18)] relative overflow-hidden">
+      <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-secondary/25 pointer-events-none"></div>
+      <div class="relative flex flex-col gap-1">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-primary-tint tracking-wide">SAFERIDE PARENT</span>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-primary">Settings</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-primary-tint">Manage alerts and account preferences</p>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-gutter-md py-gutter-lg pb-28 flex flex-col gap-5 animate-enter">
+      <!-- Parent Account Card (No Edit Profile, No Manage Children) -->
+      <section class="bg-surface-card rounded-xl border border-outline p-gutter-card shadow-[0_4px_20px_rgba(23,59,87,0.06)] flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-full bg-primary text-on-primary font-title text-title-md ring-2 ring-primary-tint flex items-center justify-center shrink-0">
+          <span data-design-text-token="title-md">PS</span>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Priya Sharma</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-text">priya.sharma@email.com</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-text tabular-nums">+91 98765 43210</p>
+        </div>
+      </section>
+
+      <!-- Per-Child Notification Settings -->
+      <section class="bg-surface-card rounded-xl border border-outline p-gutter-card shadow-[0_4px_20px_rgba(23,59,87,0.06)] flex flex-col gap-4">
+        <div class="flex flex-col gap-2">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Notification Settings</h2>
+          <label for="settings-child-select" data-design-text-token="body-sm" class="font-body text-body-sm text-muted-text">Configure alerts independently per child</label>
+          <select id="settings-child-select" onchange="switchSettingsChild(this.value)" class="w-full min-h-touch-min rounded-lg border border-outline bg-surface text-on-surface font-title text-title-sm px-3 py-2 focus:border-secondary focus:ring-secondary">
+            <option value="rahul">Rahul Sharma (BUS-04)</option>
+            <option value="ananya">Ananya Sharma (BUS-02)</option>
+            <option value="kabir">Kabir Sharma (BUS-07)</option>
+          </select>
+        </div>
+
+        <div id="toggles-container" class="flex flex-col divide-y divide-outline"></div>
+
+        <!-- Bus Near Stop Interval -->
+        <div class="pt-3 border-t border-outline flex flex-col gap-2">
+          <label for="near-stop-interval" data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Bus Near Stop Interval</label>
+          <select id="near-stop-interval" onchange="saveInterval(this.value)" class="w-full min-h-touch-min rounded-lg border border-outline bg-surface text-on-surface font-body text-body-md px-3 py-2 focus:border-secondary focus:ring-secondary">
+            <option value="5">5 minutes</option>
+            <option value="10">10 minutes</option>
+            <option value="15">15 minutes</option>
+            <option value="20">20 minutes</option>
+            <option value="30">30 minutes</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- More Options -->
+      <section class="bg-surface-card rounded-xl border border-outline p-gutter-card shadow-[0_4px_20px_rgba(23,59,87,0.06)] flex flex-col gap-1">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-2">More Options</h2>
+        <button type="button" onclick="showInfoToast(&#39;Transport Desk: +91 80 4123 9900&#39;)" class="min-h-touch-min w-full flex items-center justify-between py-2 text-left hover:text-secondary">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">support_agent</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">School Transport Support</span>
+          </span>
+          <span class="material-symbols-outlined text-[20px] text-muted-text" aria-hidden="true">chevron_right</span>
+        </button>
+        <div class="border-t border-outline"></div>
+        <button type="button" onclick="showInfoToast(&#39;SafeRide Parent v1.0.0 (Demo Build)&#39;)" class="min-h-touch-min w-full flex items-center justify-between py-2 text-left hover:text-secondary">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">info</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">About SafeRide Parent</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-muted-text tabular-nums">v1.0.0</span>
+        </button>
+      </section>
+
+      <!-- Logout Action -->
+      <button type="button" onclick="openLogoutDialog()" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" class="w-full min-h-touch-min px-gutter-md py-3 rounded-lg bg-error-bg text-error border border-outline font-label text-label-lg inline-flex items-center justify-center gap-2 shadow-sm transition-transform duration-card-press ease-card-press active:scale-95">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-lg">Log Out</span>
+      </button>
+    </main>
+
+    <!-- Toast Feedback -->
+    <div id="settings-toast" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-lg bg-primary text-on-primary font-label text-label-md shadow-lg z-40"></div>
+
+    <!-- Logout Confirmation Modal -->
+    <div id="logout-modal" class="hidden fixed inset-0 bg-on-surface/40 z-50 flex items-center justify-center p-gutter-md">
+      <div class="w-full max-w-xs bg-surface-card rounded-xl border border-outline p-gutter-card shadow-xl flex flex-col gap-4">
+        <div class="flex flex-col gap-1">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Log Out?</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-text">You will need to sign in again to view live bus updates.</p>
+        </div>
+        <div class="flex items-center justify-end gap-2">
+          <button type="button" onclick="closeLogoutDialog()" class="min-h-touch-min px-4 py-2 rounded-lg bg-surface text-on-surface font-label text-label-lg">Cancel</button>
+          <button type="button" onclick="confirmLogout()" class="min-h-touch-min px-4 py-2 rounded-lg bg-error text-on-primary font-label text-label-lg">Log Out</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Main navigation" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[358px] bg-surface-card/95 backdrop-blur-md border border-outline rounded-full p-1.5 flex items-center justify-around gap-1.5 z-30 shadow-[0_12px_32px_rgba(23,59,87,0.14)]">
+      <a href="../home/Home.html" aria-label="Home" class="min-h-touch-min flex-1 flex items-center justify-center rounded-full text-muted-text hover:text-primary hover:bg-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">home</span>
+      </a>
+      <a href="../bus-details/BusDetails.html" aria-label="Bus Details" class="min-h-touch-min flex-1 flex items-center justify-center rounded-full text-muted-text hover:text-primary hover:bg-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">directions_bus</span>
+      </a>
+      <a href="../attendance/Attendance.html" aria-label="Attendance" class="min-h-touch-min flex-1 flex items-center justify-center rounded-full text-muted-text hover:text-primary hover:bg-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">event_available</span>
+      </a>
+      <a href="../settings/Settings.html" aria-label="Settings" aria-current="page" class="min-h-touch-min flex-1 flex items-center justify-center rounded-full text-primary bg-primary-tint">
+        <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    const DEFAULT_PREFS = {
+      rahul: { busStarted: true, busNearStop: true, picked: true, dropped: true, absent: true, interval: '10' },
+      ananya: { busStarted: true, busNearStop: true, picked: false, dropped: true, absent: true, interval: '15' },
+      kabir: { busStarted: false, busNearStop: false, picked: true, dropped: true, absent: true, interval: '5' }
+    };
+
+    const NOTIF_ITEMS = [
+      { key: 'busStarted', label: 'Bus Started', icon: 'directions_bus' },
+      { key: 'busNearStop', label: 'Bus Near Stop', icon: 'near_me' },
+      { key: 'picked', label: 'Picked', icon: 'check_circle' },
+      { key: 'dropped', label: 'Dropped', icon: 'home_pin' },
+      { key: 'absent', label: 'Absent', icon: 'cancel' }
+    ];
+
+    function loadPrefs() {
+      try {
+        const raw = localStorage.getItem('saferide_notif_prefs');
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_PREFS));
+    }
+
+    function savePrefs(prefs) {
+      try { localStorage.setItem('saferide_notif_prefs', JSON.stringify(prefs)); } catch (e) {}
+    }
+
+    let prefs = loadPrefs();
+    let activeChild = 'rahul';
+
+    function renderToggles() {
+      const childPrefs = prefs[activeChild] || DEFAULT_PREFS.rahul;
+      const container = document.getElementById('toggles-container');
+      container.innerHTML = NOTIF_ITEMS.map(item => {
+        const checked = !!childPrefs[item.key];
+        const bgClass = checked ? 'bg-secondary' : 'bg-outline-strong';
+        const knobClass = checked ? 'translate-x-5' : 'translate-x-0';
+        return `
+          <div class="min-h-touch-min flex items-center justify-between py-2.5 gap-3">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-surface text-secondary inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">${item.icon}</span>
+              </span>
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">${item.label}</span>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked="${checked}"
+              aria-label="${item.label}"
+              onclick="togglePref('${item.key}')"
+              class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full ${bgClass} p-0.5 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+            >
+              <span class="pointer-events-none inline-block h-6 w-6 rounded-full bg-surface-card shadow-sm transform ${knobClass} transition-transform duration-state-change ease-state-change"></span>
+            </button>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('near-stop-interval').value = childPrefs.interval || '10';
+    }
+
+    function switchSettingsChild(childId) {
+      activeChild = childId;
+      renderToggles();
+    }
+
+    function togglePref(key) {
+      prefs[activeChild][key] = !prefs[activeChild][key];
+      savePrefs(prefs);
+      renderToggles();
+    }
+
+    function saveInterval(val) {
+      prefs[activeChild].interval = val;
+      savePrefs(prefs);
+      showInfoToast(`Bus Near Stop alert set to ${val} minutes`);
+    }
+
+    function showInfoToast(msg) {
+      const toast = document.getElementById('settings-toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2200);
+    }
+
+    function openLogoutDialog() { document.getElementById('logout-modal').classList.remove('hidden'); }
+    function closeLogoutDialog() { document.getElementById('logout-modal').classList.add('hidden'); }
+    function confirmLogout() {
+      closeLogoutDialog();
+      try {
+        localStorage.removeItem('saferide_selected_child');
+        localStorage.removeItem('saferide_attendance_child');
+      } catch (e) {}
+      document.body.innerHTML = `
+        <div class="w-full max-w-md min-h-screen bg-surface flex flex-col items-center justify-center p-gutter-lg mx-auto">
+          <div class="w-full bg-surface-card rounded-2xl border border-outline p-gutter-lg shadow-[0_8px_24px_rgba(23,59,87,0.10)] flex flex-col items-center text-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[28px]" aria-hidden="true">directions_bus</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h1 class="font-headline text-headline-lg text-primary">SafeRide Parent</h1>
+              <p class="font-body text-body-sm text-muted-text">Demo session signed out. No real authentication is used in this frontend preview.</p>
+            </div>
+            <a href="../home/Home.html" class="w-full min-h-touch-min px-gutter-lg py-3 rounded-lg bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2">
+              <span>Sign In as Priya Sharma (Demo)</span>
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    renderToggles();
+  </script>
+
+
+</body></html>

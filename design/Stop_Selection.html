@@ -1,0 +1,282 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stop Selection — SafeRide Parent</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d3e620700bce33b3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#173B57',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#E8F2FF',
+        'secondary': '#2776A3',
+        'on-secondary': '#FFFFFF',
+        'blue-bg': '#EFF6FF',
+        'surface': '#F4F7FA',
+        'on-surface': '#263746',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#263746',
+        'muted-text': '#627289',
+        'outline': '#DFE3EA',
+        'outline-strong': '#C2C7CE',
+        'success': '#12833C',
+        'success-bg': '#ECFDF5',
+        'warning': '#AB5E05',
+        'warning-bg': '#FFFBEB',
+        'error': '#D82525',
+        'error-bg': '#FEF2F2',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-card': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'touch-min': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'card-press': '180ms',
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'card-press': '0ms',
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'card-press': 'ease-out',
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex justify-center">
+
+  <div class="w-full max-w-md min-h-screen bg-surface flex flex-col relative">
+    <!-- Header -->
+    <header class="bg-primary text-on-primary px-gutter-md py-gutter-md flex items-center gap-3 z-20 shadow-sm">
+      <a id="back-link" href="../bus-details/BusDetails.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Bus Details" class="w-12 h-12 rounded-full bg-surface-card text-primary inline-flex items-center justify-center transition-transform duration-card-press ease-card-press active:scale-95">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex flex-col">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary">Select Bus Stop</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-primary-tint">Tap a stop marker on the map to choose</p>
+      </div>
+    </header>
+
+    <!-- Full-Screen Interactive Map -->
+    <main class="flex-1 relative bg-primary-tint overflow-hidden touch-none select-none" id="stop-map-viewport">
+      <svg viewBox="0 0 390 640" class="w-full h-full">
+        <g id="stop-map-world" transform="translate(0, 0) scale(1)">
+          <!-- Map Blocks -->
+          <rect x="-150" y="-150" width="700" height="940" fill="#E8F2FF"></rect>
+          <rect x="24" y="30" width="150" height="120" rx="12" fill="#FFFFFF" stroke="#DFE3EA"></rect>
+          <rect x="204" y="30" width="160" height="120" rx="12" fill="#ECFDF5" stroke="#DFE3EA"></rect>
+          <rect x="24" y="180" width="150" height="150" rx="12" fill="#FFFFFF" stroke="#DFE3EA"></rect>
+          <rect x="204" y="180" width="160" height="150" rx="12" fill="#FFFFFF" stroke="#DFE3EA"></rect>
+          <rect x="24" y="360" width="150" height="140" rx="12" fill="#FFFFFF" stroke="#DFE3EA"></rect>
+          <rect x="204" y="360" width="160" height="140" rx="12" fill="#ECFDF5" stroke="#DFE3EA"></rect>
+
+          <!-- Streets -->
+          <path d="M 0 165 L 390 165 M 0 345 L 390 345 M 0 515 L 390 515 M 190 0 L 190 640" stroke="#DFE3EA" stroke-width="8" fill="none"></path>
+
+          <!-- 6 Clickable Stop Markers -->
+          <g class="stop-pin cursor-pointer" data-stop="City Garden" transform="translate(95, 165)" onclick="pickStop(&#39;City Garden&#39;)">
+            <circle cx="0" cy="0" r="18" fill="#173B57" opacity="0.14"></circle>
+            <circle class="pin-dot" cx="0" cy="0" r="9" fill="#FFFFFF" stroke="#173B57" stroke-width="3"></circle>
+            <rect class="pin-bg" x="-44" y="-34" width="88" height="22" rx="6" fill="#FFFFFF" stroke="#DFE3EA"></rect>
+            <text class="pin-text" x="0" y="-19" text-anchor="middle" fill="#263746" font-size="11" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">City Garden</text>
+          </g>
+
+          <g class="stop-pin cursor-pointer" data-stop="Central Park" transform="translate(285, 165)" onclick="pickStop(&#39;Central Park&#39;)">
+            <circle cx="0" cy="0" r="18" fill="#173B57" opacity="0.14"></circle>
+            <circle class="pin-dot" cx="0" cy="0" r="9" fill="#FFFFFF" stroke="#173B57" stroke-width="3"></circle>
+            <rect class="pin-bg" x="-46" y="-34" width="92" height="22" rx="6" fill="#FFFFFF" stroke="#DFE3EA"></rect>
+            <text class="pin-text" x="0" y="-19" text-anchor="middle" fill="#263746" font-size="11" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Central Park</text>
+          </g>
+
+          <g class="stop-pin cursor-pointer" data-stop="Green Avenue" transform="translate(190, 260)" onclick="pickStop(&#39;Green Avenue&#39;)">
+            <circle cx="0" cy="0" r="18" fill="#173B57" opacity="0.14"></circle>
+            <circle class="pin-dot" cx="0" cy="0" r="9" fill="#FFFFFF" stroke="#173B57" stroke-width="3"></circle>
+            <rect class="pin-bg" x="-48" y="-34" width="96" height="22" rx="6" fill="#FFFFFF" stroke="#DFE3EA"></rect>
+            <text class="pin-text" x="0" y="-19" text-anchor="middle" fill="#263746" font-size="11" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Green Avenue</text>
+          </g>
+
+          <g class="stop-pin cursor-pointer" data-stop="Oakwood Circle" transform="translate(88, 345)" onclick="pickStop(&#39;Oakwood Circle&#39;)">
+            <circle cx="0" cy="0" r="18" fill="#173B57" opacity="0.14"></circle>
+            <circle class="pin-dot" cx="0" cy="0" r="9" fill="#FFFFFF" stroke="#173B57" stroke-width="3"></circle>
+            <rect class="pin-bg" x="-52" y="-34" width="104" height="22" rx="6" fill="#FFFFFF" stroke="#DFE3EA"></rect>
+            <text class="pin-text" x="0" y="-19" text-anchor="middle" fill="#263746" font-size="11" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Oakwood Circle</text>
+          </g>
+
+          <g class="stop-pin cursor-pointer" data-stop="Sunrise Plaza" transform="translate(292, 345)" onclick="pickStop(&#39;Sunrise Plaza&#39;)">
+            <circle cx="0" cy="0" r="18" fill="#173B57" opacity="0.14"></circle>
+            <circle class="pin-dot" cx="0" cy="0" r="9" fill="#FFFFFF" stroke="#173B57" stroke-width="3"></circle>
+            <rect class="pin-bg" x="-46" y="-34" width="92" height="22" rx="6" fill="#FFFFFF" stroke="#DFE3EA"></rect>
+            <text class="pin-text" x="0" y="-19" text-anchor="middle" fill="#263746" font-size="11" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Sunrise Plaza</text>
+          </g>
+
+          <g class="stop-pin cursor-pointer" data-stop="Maple Gate" transform="translate(190, 460)" onclick="pickStop(&#39;Maple Gate&#39;)">
+            <circle cx="0" cy="0" r="18" fill="#173B57" opacity="0.14"></circle>
+            <circle class="pin-dot" cx="0" cy="0" r="9" fill="#FFFFFF" stroke="#173B57" stroke-width="3"></circle>
+            <rect class="pin-bg" x="-42" y="-34" width="84" height="22" rx="6" fill="#FFFFFF" stroke="#DFE3EA"></rect>
+            <text class="pin-text" x="0" y="-19" text-anchor="middle" fill="#263746" font-size="11" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Maple Gate</text>
+          </g>
+        </g>
+      </svg>
+
+      <!-- Map Controls -->
+      <div class="absolute top-3 right-3 flex flex-col gap-1.5 z-10">
+        <button type="button" onclick="zoomStopMap(0.2)" aria-label="Zoom in" class="w-10 h-10 rounded-lg bg-surface-card text-primary border border-outline shadow-sm inline-flex items-center justify-center active:scale-95">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+        </button>
+        <button type="button" onclick="zoomStopMap(-0.2)" aria-label="Zoom out" class="w-10 h-10 rounded-lg bg-surface-card text-primary border border-outline shadow-sm inline-flex items-center justify-center active:scale-95">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">remove</span>
+        </button>
+        <button type="button" onclick="resetStopMap()" aria-label="Re-center map" class="w-10 h-10 rounded-lg bg-surface-card text-primary border border-outline shadow-sm inline-flex items-center justify-center active:scale-95">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">my_location</span>
+        </button>
+      </div>
+
+      <!-- Bottom Selection Sheet -->
+      <div class="absolute bottom-0 left-0 right-0 bg-surface-card border-t border-outline rounded-t-2xl px-gutter-card pt-3 pb-gutter-card shadow-[0_-8px_30px_rgba(23,59,87,0.12)] flex flex-col gap-4">
+        <div class="w-10 h-1 rounded-full bg-outline-strong mx-auto"></div>
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-muted-text">Selected Stop</span>
+            <span id="chosen-stop-label" data-design-text-token="title-md" class="font-title text-title-md text-muted-text">No stop selected yet</span>
+          </div>
+          <span id="chosen-stop-pill" class="hidden px-3 py-1 rounded-full bg-blue-bg text-secondary font-label text-label-md">1 Selected</span>
+        </div>
+
+        <button id="save-stop-btn" type="button" disabled onclick="saveStop()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-touch-min px-gutter-lg py-3 rounded-lg bg-surface text-muted-text border border-outline font-label text-label-lg inline-flex items-center justify-center gap-2 cursor-not-allowed transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Save Stop</span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    let childId = params.get('child');
+    if (!childId) {
+      try { childId = localStorage.getItem('saferide_selected_child'); } catch (e) {}
+    }
+    if (!childId) childId = 'rahul';
+    document.getElementById('back-link').href = `../bus-details/BusDetails.html?child=${childId}`;
+
+    let selectedStop = null;
+    let mapScale = 1, mapPanX = 0, mapPanY = 0, mapDragging = false, mapStartX = 0, mapStartY = 0;
+    const stopWorld = document.getElementById('stop-map-world');
+    const stopViewport = document.getElementById('stop-map-viewport');
+    function applyStopMap() {
+      stopWorld.setAttribute('transform', `translate(${mapPanX}, ${mapPanY}) scale(${mapScale})`);
+    }
+    function zoomStopMap(d) {
+      mapScale = Math.min(2.2, Math.max(0.75, +(mapScale + d).toFixed(2)));
+      applyStopMap();
+    }
+    function resetStopMap() {
+      mapScale = 1; mapPanX = 0; mapPanY = 0;
+      applyStopMap();
+    }
+    stopViewport.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.stop-pin') || e.target.closest('button')) return;
+      mapDragging = true;
+      mapStartX = e.clientX - mapPanX;
+      mapStartY = e.clientY - mapPanY;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!mapDragging) return;
+      mapPanX = Math.max(-140, Math.min(140, e.clientX - mapStartX));
+      mapPanY = Math.max(-140, Math.min(140, e.clientY - mapStartY));
+      applyStopMap();
+    });
+    window.addEventListener('pointerup', () => { mapDragging = false; });
+
+    function pickStop(name) {
+      selectedStop = name;
+      document.querySelectorAll('.stop-pin').forEach((pin) => {
+        const isThis = pin.getAttribute('data-stop') === name;
+        const dot = pin.querySelector('.pin-dot');
+        const bg = pin.querySelector('.pin-bg');
+        const txt = pin.querySelector('.pin-text');
+        if (isThis) {
+          dot.setAttribute('fill', '#2776A3');
+          dot.setAttribute('stroke', '#FFFFFF');
+          bg.setAttribute('fill', '#173B57');
+          bg.setAttribute('stroke', '#173B57');
+          txt.setAttribute('fill', '#FFFFFF');
+        } else {
+          dot.setAttribute('fill', '#FFFFFF');
+          dot.setAttribute('stroke', '#173B57');
+          bg.setAttribute('fill', '#FFFFFF');
+          bg.setAttribute('stroke', '#DFE3EA');
+          txt.setAttribute('fill', '#263746');
+        }
+      });
+
+      const label = document.getElementById('chosen-stop-label');
+      label.textContent = name;
+      label.className = 'font-title text-title-md text-on-surface';
+      document.getElementById('chosen-stop-pill').classList.remove('hidden');
+
+      const btn = document.getElementById('save-stop-btn');
+      btn.disabled = false;
+      btn.className = 'w-full min-h-touch-min px-gutter-lg py-3 rounded-lg bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 cursor-pointer transition-transform duration-card-press ease-card-press active:scale-95';
+    }
+
+    function saveStop() {
+      if (!selectedStop) return;
+      try {
+        localStorage.setItem('saferide_stop_' + childId, selectedStop);
+      } catch (e) {}
+      window.location.href = `../bus-details/BusDetails.html?child=${childId}`;
+    }
+  </script>
+
+
+</body></html>

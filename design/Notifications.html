@@ -1,0 +1,320 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications — SafeRide Parent</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d3e620700bce33b3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#173B57',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#E8F2FF',
+        'secondary': '#2776A3',
+        'on-secondary': '#FFFFFF',
+        'blue-bg': '#EFF6FF',
+        'surface': '#F4F7FA',
+        'on-surface': '#263746',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#263746',
+        'muted-text': '#627289',
+        'outline': '#DFE3EA',
+        'outline-strong': '#C2C7CE',
+        'success': '#12833C',
+        'success-bg': '#ECFDF5',
+        'warning': '#AB5E05',
+        'warning-bg': '#FFFBEB',
+        'error': '#D82525',
+        'error-bg': '#FEF2F2',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-card': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'touch-min': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'card-press': '180ms',
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'card-press': '0ms',
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'card-press': 'ease-out',
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-enter { animation: fadeSlideUp 220ms cubic-bezier(0.2, 0, 0, 1) both; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex justify-center">
+
+  <div class="w-full max-w-md min-h-screen bg-surface flex flex-col relative">
+    <!-- Contextual Header -->
+    <header class="bg-primary text-on-primary px-gutter-md py-gutter-md flex items-center justify-between gap-3 sticky top-0 z-20 shadow-sm">
+      <div class="flex items-center gap-3">
+        <a href="../home/Home.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Home" class="w-12 h-12 rounded-full bg-surface-card text-primary inline-flex items-center justify-center transition-transform duration-card-press ease-card-press active:scale-95">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary">Notifications</h1>
+          <p id="unread-summary" data-design-text-token="body-sm" class="font-body text-body-sm text-primary-tint tabular-nums">3 unread alerts</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="markAllRead()" class="min-h-touch-min px-3 py-1.5 rounded-lg bg-surface-card/10 text-on-primary font-label text-label-md hover:bg-surface-card/20">
+          <span data-design-text-token="label-md">Mark all read</span>
+        </button>
+        <button type="button" onclick="clearAllNotifications()" aria-label="Clear all notifications" class="min-h-touch-min px-2.5 py-1.5 rounded-lg bg-surface-card/10 text-on-primary font-label text-label-md hover:bg-surface-card/20">
+          <span data-design-text-token="label-md">Clear</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Notifications List -->
+    <main id="notif-list" class="flex-1 px-gutter-md py-gutter-md pb-8 flex flex-col gap-3 animate-enter"></main>
+  </div>
+
+  <script>
+    const DEFAULT_NOTIFICATIONS = [
+      {
+        id: 'n1',
+        prefKey: 'picked',
+        type: 'Student Picked',
+        childName: 'Rahul Sharma',
+        title: 'Rahul Picked Up',
+        message: 'Rahul Sharma boarded BUS-04 at City Garden at 07:38 AM.',
+        time: 'Today, 07:38 AM',
+        childId: 'rahul',
+        read: false,
+        icon: 'check_circle',
+        tone: 'bg-success-bg text-success'
+      },
+      {
+        id: 'n2',
+        prefKey: 'busNearStop',
+        type: 'Bus Near Stop',
+        childName: 'Ananya Sharma',
+        title: 'Bus Near Stop',
+        message: 'BUS-02 is 10 minutes away from Central Park stop for Ananya Sharma.',
+        time: 'Today, 07:25 AM',
+        childId: 'ananya',
+        read: false,
+        icon: 'near_me',
+        tone: 'bg-blue-bg text-secondary'
+      },
+      {
+        id: 'n3',
+        prefKey: 'absent',
+        type: 'Student Absent',
+        childName: 'Kabir Sharma',
+        title: 'Student Marked Absent',
+        message: 'Kabir Sharma was marked absent for today’s morning pickup on BUS-07.',
+        time: 'Today, 07:15 AM',
+        childId: 'kabir',
+        read: false,
+        icon: 'cancel',
+        tone: 'bg-error-bg text-error'
+      },
+      {
+        id: 'n4',
+        prefKey: 'busStarted',
+        type: 'Bus Started',
+        childName: 'Rahul Sharma',
+        title: 'Bus Started Trip',
+        message: 'BUS-04 has departed from the school depot for morning pickup.',
+        time: 'Today, 07:05 AM',
+        childId: 'rahul',
+        read: true,
+        icon: 'directions_bus',
+        tone: 'bg-primary-tint text-primary'
+      },
+      {
+        id: 'n5',
+        prefKey: 'dropped',
+        type: 'Student Dropped',
+        childName: 'Ananya Sharma',
+        title: 'Ananya Dropped Off',
+        message: 'Ananya Sharma was safely dropped off at Central Park yesterday at 03:45 PM.',
+        time: 'Dec 05, 03:45 PM',
+        childId: 'ananya',
+        read: true,
+        icon: 'home_pin',
+        tone: 'bg-warning-bg text-warning'
+      }
+    ];
+
+    function loadNotifications() {
+      try {
+        const raw = localStorage.getItem('saferide_notifications');
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_NOTIFICATIONS));
+    }
+
+    function saveNotifications(list) {
+      try { localStorage.setItem('saferide_notifications', JSON.stringify(list)); } catch (e) {}
+    }
+
+    function loadPrefs() {
+      try {
+        const raw = localStorage.getItem('saferide_notif_prefs');
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return null;
+    }
+
+    let notifications = loadNotifications();
+
+    function openNotification(id, childId) {
+      notifications = notifications.map(n => n.id === id ? { ...n, read: true } : n);
+      saveNotifications(notifications);
+      try { localStorage.setItem('saferide_selected_child', childId); } catch (e) {}
+      window.location.href = `../bus-details/BusDetails.html?child=${childId}`;
+    }
+
+    function markAllRead() {
+      notifications = notifications.map(n => ({ ...n, read: true }));
+      saveNotifications(notifications);
+      renderNotifications();
+    }
+
+    function clearAllNotifications() {
+      notifications = [];
+      saveNotifications(notifications);
+      renderNotifications();
+    }
+
+    function restoreSampleNotifications() {
+      const prefs = loadPrefs();
+      notifications = JSON.parse(JSON.stringify(DEFAULT_NOTIFICATIONS)).filter(n => {
+        if (!prefs || !prefs[n.childId]) return true;
+        return prefs[n.childId][n.prefKey] !== false;
+      });
+      saveNotifications(notifications);
+      renderNotifications();
+    }
+
+    function renderNotifications() {
+      const unreadCount = notifications.filter(n => !n.read).length;
+      document.getElementById('unread-summary').textContent =
+        notifications.length === 0
+          ? 'No notifications'
+          : unreadCount === 0
+            ? 'All caught up'
+            : `${unreadCount} unread alert${unreadCount > 1 ? 's' : ''}`;
+
+      const list = document.getElementById('notif-list');
+      if (notifications.length === 0) {
+        list.innerHTML = `
+          <div class="bg-surface-card rounded-xl border border-outline p-gutter-lg shadow-[0_4px_20px_rgba(23,59,87,0.06)] flex flex-col items-center text-center gap-3 mt-4">
+            <div class="w-12 h-12 rounded-full bg-primary-tint text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">notifications_off</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">No Notifications</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-text">You are all caught up. Alerts enabled in Settings will appear here.</p>
+            </div>
+            <button
+              type="button"
+              onclick="restoreSampleNotifications()"
+              class="min-h-touch-min px-gutter-md py-2.5 rounded-lg bg-blue-bg text-secondary font-label text-label-lg"
+            >
+              <span data-design-text-token="label-lg">Load Sample Alerts</span>
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const todayItems = notifications.filter(n => (n.time || '').startsWith('Today'));
+      const earlierItems = notifications.filter(n => !(n.time || '').startsWith('Today'));
+
+      const renderCard = (n) => `
+        <button
+          type="button"
+          onclick="openNotification('${n.id}', '${n.childId}')"
+          class="w-full text-left ${n.read ? 'bg-surface-card border-outline' : 'bg-surface-card border-secondary ring-1 ring-secondary/20'} rounded-xl border p-gutter-md shadow-[0_4px_20px_rgba(23,59,87,0.06)] flex items-start gap-3.5 transition-all duration-card-press ease-card-press active:scale-[0.978]"
+        >
+          <div class="w-11 h-11 rounded-full ${n.tone} flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">${n.icon}</span>
+          </div>
+          <div class="flex-1 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-primary-tint text-primary font-label text-label-sm">${n.childName}</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${n.read ? '' : '<span class="w-2.5 h-2.5 rounded-full bg-secondary" aria-label="Unread"></span>'}
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-text tabular-nums">${n.time}</span>
+              </div>
+            </div>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">${n.title}</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-text">${n.message}</p>
+          </div>
+        </button>
+      `;
+
+      let html = '';
+      if (todayItems.length > 0) {
+        html += `<h2 data-design-text-token="label-md" class="font-label text-label-md text-muted-text px-1">Today</h2>`;
+        html += todayItems.map(renderCard).join('');
+      }
+      if (earlierItems.length > 0) {
+        html += `<h2 data-design-text-token="label-md" class="font-label text-label-md text-muted-text px-1 mt-2">Earlier</h2>`;
+        html += earlierItems.map(renderCard).join('');
+      }
+      list.innerHTML = html;
+    }
+
+    renderNotifications();
+  </script>
+
+
+</body></html>

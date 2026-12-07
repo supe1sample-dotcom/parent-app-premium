@@ -1,0 +1,433 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bus Details — SafeRide Parent</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d3e620700bce33b3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#173B57',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#E8F2FF',
+        'secondary': '#2776A3',
+        'on-secondary': '#FFFFFF',
+        'blue-bg': '#EFF6FF',
+        'surface': '#F4F7FA',
+        'on-surface': '#263746',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#263746',
+        'muted-text': '#627289',
+        'outline': '#DFE3EA',
+        'outline-strong': '#C2C7CE',
+        'success': '#12833C',
+        'success-bg': '#ECFDF5',
+        'warning': '#AB5E05',
+        'warning-bg': '#FFFBEB',
+        'error': '#D82525',
+        'error-bg': '#FEF2F2',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-card': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'touch-min': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'card-press': '180ms',
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'card-press': '0ms',
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'card-press': 'ease-out',
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-enter { animation: fadeSlideUp 220ms cubic-bezier(0.2, 0, 0, 1) both; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex justify-center">
+
+  <div class="w-full max-w-md min-h-screen bg-surface flex flex-col relative">
+    <!-- Contextual Header -->
+    <header class="bg-primary text-on-primary px-gutter-md py-gutter-md flex items-center justify-between gap-3 sticky top-0 z-20 shadow-sm">
+      <div class="flex items-center gap-3">
+        <a href="../home/Home.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Home" class="w-12 h-12 rounded-full bg-surface-card text-primary inline-flex items-center justify-center transition-transform duration-card-press ease-card-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-bg">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 id="hdr-student" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary">Rahul Sharma</h1>
+          <p id="hdr-bus" data-design-text-token="body-sm" class="font-body text-body-sm text-primary-tint tabular-nums">BUS-04 • KA-01-F-4821</p>
+        </div>
+      </div>
+      <span id="hdr-direction" data-component-id="badge-direction" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-3 py-1 rounded-full bg-blue-bg text-secondary font-label text-label-md shrink-0">
+        <span data-design-text-token="label-md">Pickup</span>
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-gutter-md py-gutter-md pb-8 flex flex-col gap-4 animate-enter">
+      <!-- Trip Status Card -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card rounded-xl border border-outline p-gutter-card shadow-[0_4px_20px_rgba(23,59,87,0.06)] flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <span id="trip-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-bg text-success font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">directions_bus</span>
+            <span id="trip-status-text" data-design-text-token="label-md">Bus Running</span>
+          </span>
+          <span id="trip-route-time" data-design-text-token="label-md" class="font-label text-label-md text-muted-text tabular-nums">Morning Pickup • 07:35 AM</span>
+        </div>
+
+        <div class="flex flex-col gap-0.5 pt-1">
+          <h2 id="trip-student" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Rahul Sharma</h2>
+          <p id="trip-conductor" data-design-text-token="body-sm" class="font-body text-body-sm text-muted-text">Conductor: Ramesh Kumar</p>
+        </div>
+      </section>
+
+      <!-- Selected Stop Container -->
+      <a id="stop-selector-link" href="../stop-selection/StopSelection.html?child=rahul" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-surface-card rounded-xl border border-outline p-gutter-md shadow-[0_4px_20px_rgba(23,59,87,0.06)] flex items-center justify-between gap-3 transition-all duration-card-press ease-card-press active:scale-[0.978] hover:border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary min-h-touch-min">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-lg bg-blue-bg text-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">location_on</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-muted-text">Selected Stop</span>
+            <span id="selected-stop-name" data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">City Garden</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface text-secondary">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Change</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+        </div>
+      </a>
+
+      <!-- Interactive Live Map Area -->
+      <section class="bg-surface-card rounded-xl border border-outline shadow-[0_4px_20px_rgba(23,59,87,0.06)] overflow-hidden flex flex-col">
+        <div class="px-gutter-md py-3 border-b border-outline flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">map</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Live Route Map</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-text">Drag to pan • + / - zoom</span>
+        </div>
+
+        <div id="map-viewport" class="relative w-full h-72 bg-primary-tint overflow-hidden touch-none select-none cursor-grab active:cursor-grabbing">
+          <svg id="map-svg" viewBox="0 0 400 280" class="w-full h-full">
+            <g id="map-world" transform="translate(0, 0) scale(1)">
+              <!-- Background city blocks -->
+              <rect x="-120" y="-120" width="640" height="520" fill="#E8F2FF"></rect>
+              <rect x="20" y="20" width="90" height="70" rx="10" fill="#FFFFFF" stroke="#DFE3EA"></rect>
+              <rect x="130" y="20" width="110" height="70" rx="10" fill="#FFFFFF" stroke="#DFE3EA"></rect>
+              <rect x="260" y="20" width="110" height="70" rx="10" fill="#ECFDF5" stroke="#DFE3EA"></rect>
+              <circle cx="290" cy="45" r="8" fill="#12833C" opacity="0.18"></circle>
+              <circle cx="335" cy="60" r="11" fill="#12833C" opacity="0.14"></circle>
+              <rect x="20" y="110" width="90" height="80" rx="10" fill="#FFFFFF" stroke="#DFE3EA"></rect>
+              <rect x="130" y="110" width="110" height="80" rx="10" fill="#FFFFFF" stroke="#DFE3EA"></rect>
+              <rect x="260" y="110" width="110" height="80" rx="10" fill="#FFFFFF" stroke="#DFE3EA"></rect>
+              <rect x="20" y="210" width="150" height="55" rx="10" fill="#FFFFFF" stroke="#DFE3EA"></rect>
+              <rect x="190" y="210" width="180" height="55" rx="10" fill="#FFFFFF" stroke="#DFE3EA"></rect>
+
+              <!-- Roads -->
+              <path d="M 0 100 L 400 100 M 0 200 L 400 200 M 120 0 L 120 280 M 250 0 L 250 280" stroke="#FFFFFF" stroke-width="10" fill="none"></path>
+              <path d="M 0 100 L 400 100 M 0 200 L 400 200 M 120 0 L 120 280 M 250 0 L 250 280" stroke="#DFE3EA" stroke-width="6" fill="none"></path>
+
+              <!-- Route Line Halo & Path -->
+              <path d="M 75 200 L 120 200 L 120 100 L 250 100 L 315 100" stroke="#2776A3" stroke-width="8" opacity="0.16" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path id="route-line" d="M 75 200 L 120 200 L 120 100 L 250 100 L 315 100" stroke="#2776A3" stroke-width="3.5" stroke-dasharray="7 5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+
+              <!-- Stop Marker -->
+              <g id="stop-marker" transform="translate(315, 100)">
+                <circle cx="0" cy="0" r="16" fill="#173B57" opacity="0.14"></circle>
+                <circle cx="0" cy="0" r="7" fill="#173B57" stroke="#FFFFFF" stroke-width="2.5"></circle>
+                <rect x="-44" y="-32" width="88" height="21" rx="6" fill="#173B57"></rect>
+                <text id="map-stop-label" x="0" y="-18" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">City Garden</text>
+              </g>
+
+              <!-- Animated Bus Marker -->
+              <g id="bus-marker" transform="translate(185, 100)">
+                <circle cx="0" cy="0" r="20" fill="#2776A3" opacity="0.18"></circle>
+                <circle cx="0" cy="0" r="13" fill="#2776A3" stroke="#FFFFFF" stroke-width="2.5"></circle>
+                <rect x="-6" y="-5" width="12" height="9" rx="2" fill="#FFFFFF"></rect>
+                <rect x="-4" y="-3" width="8" height="3.5" rx="1" fill="#2776A3"></rect>
+                <circle cx="-3" cy="5.5" r="1.3" fill="#FFFFFF"></circle>
+                <circle cx="3" cy="5.5" r="1.3" fill="#FFFFFF"></circle>
+              </g>
+            </g>
+          </svg>
+
+          <!-- Floating Telemetry Pill -->
+          <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface-card border border-outline shadow-sm flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-secondary"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Simulated Route</span>
+          </div>
+
+          <!-- Map Controls -->
+          <div class="absolute bottom-3 right-3 flex flex-col gap-1.5">
+            <button type="button" onclick="zoomMap(0.2)" aria-label="Zoom in" class="w-10 h-10 rounded-lg bg-surface-card text-primary border border-outline shadow-sm inline-flex items-center justify-center active:scale-95">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+            </button>
+            <button type="button" onclick="zoomMap(-0.2)" aria-label="Zoom out" class="w-10 h-10 rounded-lg bg-surface-card text-primary border border-outline shadow-sm inline-flex items-center justify-center active:scale-95">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">remove</span>
+            </button>
+            <button type="button" onclick="resetMap()" aria-label="Re-center map" class="w-10 h-10 rounded-lg bg-surface-card text-primary border border-outline shadow-sm inline-flex items-center justify-center active:scale-95">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">my_location</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ETA Section -->
+      <section data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card rounded-xl border border-outline p-gutter-card shadow-[0_4px_20px_rgba(23,59,87,0.06)] flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-muted-text">Estimated Arrival</span>
+            <span id="eta-value" data-design-text-token="display-md" class="font-display text-display-md text-primary tabular-nums">8 min</span>
+          </div>
+          <button id="refresh-eta-btn" type="button" onclick="refreshEta()" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="min-h-touch-min px-gutter-md py-2.5 rounded-lg bg-blue-bg text-secondary border border-outline font-label text-label-lg inline-flex items-center gap-2 transition-transform duration-card-press ease-card-press active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span id="refresh-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+            <span id="refresh-label" data-design-text-token="label-lg">Refresh ETA</span>
+          </button>
+        </div>
+        <div class="pt-3 border-t border-outline flex items-center justify-between">
+          <span id="eta-stop-caption" data-design-text-token="body-sm" class="font-body text-body-sm text-muted-text">To City Garden</span>
+          <span id="eta-updated" data-design-text-token="label-md" class="font-label text-label-md text-muted-text tabular-nums">Last updated: 1 min ago</span>
+        </div>
+      </section>
+
+      <!-- Student Status -->
+      <section class="bg-surface-card rounded-xl border border-outline p-gutter-card shadow-[0_4px_20px_rgba(23,59,87,0.06)] flex items-center justify-between gap-3">
+        <div class="flex flex-col gap-0.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-muted-text">Student Status</span>
+          <span id="student-status-time" data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">Picked up at 07:38 AM</span>
+        </div>
+        <span id="student-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-success-bg text-success font-label text-label-md">
+          <span id="student-status-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+          <span id="student-status-label" data-design-text-token="label-md">Picked</span>
+        </span>
+      </section>
+
+      <!-- Route Progress Timeline -->
+      
+    </main>
+  </div>
+
+  <script>
+    const CHILDREN = {
+      rahul: {
+        name: 'Rahul Sharma',
+        bus: 'BUS-04',
+        plate: 'KA-01-F-4821',
+        direction: 'Pickup',
+        running: true,
+        conductor: 'Ramesh Kumar',
+        routeTime: 'Morning Pickup • 07:35 AM',
+        stop: 'City Garden',
+        eta: 8,
+        status: 'Picked',
+        statusTime: 'Picked up at 07:38 AM'
+      },
+      ananya: {
+        name: 'Ananya Sharma',
+        bus: 'BUS-02',
+        plate: 'KA-01-F-3109',
+        direction: 'Drop',
+        running: true,
+        conductor: 'Suresh Nair',
+        routeTime: 'Afternoon Drop • 03:20 PM',
+        stop: 'Central Park',
+        eta: 12,
+        status: 'Dropped',
+        statusTime: 'Dropped off at 03:45 PM'
+      },
+      kabir: {
+        name: 'Kabir Sharma',
+        bus: 'BUS-07',
+        plate: 'KA-01-F-7742',
+        direction: 'Pickup',
+        running: false,
+        conductor: 'Mahesh Verma',
+        routeTime: 'Morning Pickup • 07:45 AM',
+        stop: 'Green Avenue',
+        eta: null,
+        status: 'Absent',
+        statusTime: 'Marked absent today'
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    let childId = params.get('child');
+    if (!childId) {
+      try { childId = localStorage.getItem('saferide_selected_child'); } catch (e) {}
+    }
+    if (!CHILDREN[childId]) childId = 'rahul';
+    try { localStorage.setItem('saferide_selected_child', childId); } catch (e) {}
+
+    const child = { ...CHILDREN[childId] };
+    try {
+      const savedStop = localStorage.getItem('saferide_stop_' + childId);
+      if (savedStop) child.stop = savedStop;
+    } catch (e) {}
+
+    document.getElementById('hdr-student').textContent = child.name;
+    document.getElementById('hdr-bus').textContent = `${child.bus} • ${child.plate}`;
+    document.getElementById('hdr-direction').querySelector('span').textContent = child.direction;
+    document.getElementById('trip-student').textContent = child.name;
+    document.getElementById('trip-conductor').textContent = `Conductor: ${child.conductor}`;
+    document.getElementById('trip-route-time').textContent = child.routeTime;
+    document.getElementById('selected-stop-name').textContent = child.stop || 'No stop selected';
+    document.getElementById('map-stop-label').textContent = child.stop || 'No Stop';
+    document.getElementById('eta-stop-caption').textContent = child.stop ? `To ${child.stop}` : 'Select a stop';
+    document.getElementById('stop-selector-link').href = `../stop-selection/StopSelection.html?child=${childId}`;
+
+    const tripBadge = document.getElementById('trip-status-badge');
+    const tripText = document.getElementById('trip-status-text');
+    if (!child.running) {
+      tripBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-bg text-error font-label text-label-md';
+      tripText.textContent = 'Bus Not Running';
+      document.getElementById('eta-value').textContent = 'Not Available';
+      document.getElementById('eta-value').className = 'font-title text-title-md text-muted-text';
+      document.getElementById('eta-updated').textContent = 'Trip inactive';
+      const telemetryText = document.querySelector('#map-viewport .absolute.top-3 span:last-child');
+      if (telemetryText) telemetryText.textContent = 'Bus Not Running';
+    } else if (!child.stop) {
+      document.getElementById('eta-value').textContent = 'Not Available';
+      document.getElementById('eta-value').className = 'font-title text-title-md text-muted-text';
+      document.getElementById('eta-updated').textContent = 'Select a stop to see ETA';
+    } else {
+      document.getElementById('eta-value').textContent = `${child.eta} min`;
+    }
+
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      document.getElementById('eta-updated').textContent = 'Offline — showing last demo data';
+    }
+
+    const stBadge = document.getElementById('student-status-badge');
+    const stIcon = document.getElementById('student-status-icon');
+    const stLabel = document.getElementById('student-status-label');
+    document.getElementById('student-status-time').textContent = child.statusTime;
+    if (child.status === 'Dropped') {
+      stBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-warning-bg text-warning font-label text-label-md';
+      stIcon.textContent = 'home_pin';
+      stLabel.textContent = 'Dropped';
+    } else if (child.status === 'Absent') {
+      stBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-error-bg text-error font-label text-label-md';
+      stIcon.textContent = 'cancel';
+      stLabel.textContent = 'Absent';
+    }
+
+    // Interactive Map Pan & Zoom
+    let scale = 1, panX = 0, panY = 0, dragging = false, startX = 0, startY = 0;
+    const world = document.getElementById('map-world');
+    const viewport = document.getElementById('map-viewport');
+    function applyMapTransform() {
+      world.setAttribute('transform', `translate(${panX}, ${panY}) scale(${scale})`);
+    }
+    function zoomMap(delta) {
+      scale = Math.min(2.2, Math.max(0.7, +(scale + delta).toFixed(2)));
+      applyMapTransform();
+    }
+    function resetMap() {
+      scale = 1; panX = 0; panY = 0;
+      applyMapTransform();
+    }
+    viewport.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      startX = e.clientX - panX;
+      startY = e.clientY - panY;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      panX = Math.max(-140, Math.min(140, e.clientX - startX));
+      panY = Math.max(-100, Math.min(100, e.clientY - startY));
+      applyMapTransform();
+    });
+    window.addEventListener('pointerup', () => { dragging = false; });
+
+    // Simulated Bus Marker Movement
+    if (child.running) {
+      const waypoints = [
+        [75, 200], [120, 200], [120, 150], [120, 100], [185, 100], [250, 100], [285, 100]
+      ];
+      let step = 0;
+      const busMarker = document.getElementById('bus-marker');
+      setInterval(() => {
+        step = (step + 1) % waypoints.length;
+        const [bx, by] = waypoints[step];
+        busMarker.setAttribute('transform', `translate(${bx}, ${by})`);
+      }, 1600);
+    }
+
+    // ETA Refresh Simulation
+    function refreshEta() {
+      const btn = document.getElementById('refresh-eta-btn');
+      const icon = document.getElementById('refresh-icon');
+      const label = document.getElementById('refresh-label');
+      const updated = document.getElementById('eta-updated');
+      btn.disabled = true;
+      icon.classList.add('animate-spin');
+      label.textContent = 'Refreshing...';
+      setTimeout(() => {
+        btn.disabled = false;
+        icon.classList.remove('animate-spin');
+        label.textContent = 'Refresh ETA';
+        if (child.running) {
+          child.eta = Math.max(2, child.eta - 1);
+          document.getElementById('eta-value').textContent = `${child.eta} min`;
+          updated.textContent = 'Last updated: Just now';
+        } else {
+          updated.textContent = 'Bus is not running';
+        }
+      }, 700);
+    }
+  </script>
+
+
+</body></html>

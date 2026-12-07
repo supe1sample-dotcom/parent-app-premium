@@ -1,0 +1,265 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance — SafeRide Parent</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d3e620700bce33b3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#173B57',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#E8F2FF',
+        'secondary': '#2776A3',
+        'on-secondary': '#FFFFFF',
+        'blue-bg': '#EFF6FF',
+        'surface': '#F4F7FA',
+        'on-surface': '#263746',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#263746',
+        'muted-text': '#627289',
+        'outline': '#DFE3EA',
+        'outline-strong': '#C2C7CE',
+        'success': '#12833C',
+        'success-bg': '#ECFDF5',
+        'warning': '#AB5E05',
+        'warning-bg': '#FFFBEB',
+        'error': '#D82525',
+        'error-bg': '#FEF2F2',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-card': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'touch-min': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'card-press': '180ms',
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'card-press': '0ms',
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'card-press': 'ease-out',
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-enter { animation: fadeSlideUp 220ms cubic-bezier(0.2, 0, 0, 1) both; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex justify-center">
+
+  <div class="w-full max-w-md min-h-screen bg-surface flex flex-col justify-between relative">
+    <!-- Top Header -->
+    <header class="bg-primary text-on-primary px-gutter-md pt-gutter-lg pb-gutter-lg rounded-b-2xl shadow-[0_8px_24px_rgba(23,59,87,0.18)] relative overflow-hidden">
+      <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-secondary/25 pointer-events-none"></div>
+      <div class="relative flex flex-col gap-1">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-primary-tint tracking-wide">SAFERIDE PARENT</span>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-primary">Attendance History</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-primary-tint">Daily pickup and drop logs by child</p>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-gutter-md py-gutter-lg pb-28 flex flex-col gap-4 animate-enter">
+      <!-- Student Selector Dropdown -->
+      <div class="bg-surface-card rounded-xl border border-outline p-gutter-md shadow-[0_4px_20px_rgba(23,59,87,0.06)] flex flex-col gap-2">
+        <label for="attendance-student-select" data-design-text-token="label-md" class="font-label text-label-md text-muted-text">Select Child</label>
+        <select id="attendance-student-select" onchange="renderAttendance(this.value)" class="w-full min-h-touch-min rounded-lg border border-outline bg-surface text-on-surface font-title text-title-sm px-3 py-2 focus:border-secondary focus:ring-secondary">
+          <option value="rahul">Rahul Sharma (BUS-04)</option>
+          <option value="ananya">Ananya Sharma (BUS-02)</option>
+          <option value="kabir">Kabir Sharma (BUS-07)</option>
+        </select>
+      </div>
+
+      <!-- Attendance List Header + Summary -->
+      <div class="flex items-center justify-between gap-2">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Recent Records</h2>
+        <div id="attendance-summary" class="flex items-center gap-2"></div>
+      </div>
+
+      <div id="attendance-list" class="flex flex-col gap-3"></div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Main navigation" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[358px] bg-surface-card/95 backdrop-blur-md border border-outline rounded-full p-1.5 flex items-center justify-around gap-1.5 z-30 shadow-[0_12px_32px_rgba(23,59,87,0.14)]">
+      <a href="../home/Home.html" aria-label="Home" class="min-h-touch-min flex-1 flex items-center justify-center rounded-full text-muted-text hover:text-primary hover:bg-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">home</span>
+      </a>
+      <a href="../bus-details/BusDetails.html" aria-label="Bus Details" class="min-h-touch-min flex-1 flex items-center justify-center rounded-full text-muted-text hover:text-primary hover:bg-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">directions_bus</span>
+      </a>
+      <a href="../attendance/Attendance.html" aria-label="Attendance" aria-current="page" class="min-h-touch-min flex-1 flex items-center justify-center rounded-full text-primary bg-primary-tint">
+        <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">event_available</span>
+      </a>
+      <a href="../settings/Settings.html" aria-label="Settings" class="min-h-touch-min flex-1 flex items-center justify-center rounded-full text-muted-text hover:text-primary hover:bg-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">settings</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    const ATTENDANCE_DATA = {
+      rahul: [
+        { date: 'Dec 06, 2026', day: 'Today', picked: '07:38 AM', dropped: '03:42 PM', absent: false },
+        { date: 'Dec 05, 2026', day: 'Saturday', picked: '07:40 AM', dropped: '03:45 PM', absent: false },
+        { date: 'Dec 04, 2026', day: 'Friday', picked: '07:36 AM', dropped: '03:40 PM', absent: false },
+        { date: 'Dec 03, 2026', day: 'Thursday', picked: null, dropped: null, absent: true },
+        { date: 'Dec 02, 2026', day: 'Wednesday', picked: '07:39 AM', dropped: '03:44 PM', absent: false }
+      ],
+      ananya: [
+        { date: 'Dec 06, 2026', day: 'Today', picked: '07:28 AM', dropped: '03:45 PM', absent: false },
+        { date: 'Dec 05, 2026', day: 'Saturday', picked: '07:30 AM', dropped: '03:48 PM', absent: false },
+        { date: 'Dec 04, 2026', day: 'Friday', picked: null, dropped: null, absent: true },
+        { date: 'Dec 03, 2026', day: 'Thursday', picked: '07:29 AM', dropped: '03:46 PM', absent: false },
+        { date: 'Dec 02, 2026', day: 'Wednesday', picked: '07:31 AM', dropped: '03:44 PM', absent: false }
+      ],
+      kabir: [
+        { date: 'Dec 06, 2026', day: 'Today', picked: null, dropped: null, absent: true },
+        { date: 'Dec 05, 2026', day: 'Saturday', picked: '07:48 AM', dropped: '03:52 PM', absent: false },
+        { date: 'Dec 04, 2026', day: 'Friday', picked: '07:46 AM', dropped: '03:50 PM', absent: false },
+        { date: 'Dec 03, 2026', day: 'Thursday', picked: '07:49 AM', dropped: '03:54 PM', absent: false },
+        { date: 'Dec 02, 2026', day: 'Wednesday', picked: null, dropped: null, absent: true }
+      ]
+    };
+
+    function renderAttendance(childId, showLoader) {
+      try { localStorage.setItem('saferide_attendance_child', childId); } catch (e) {}
+      const list = document.getElementById('attendance-list');
+      if (showLoader) {
+        list.innerHTML = `
+          <div class="bg-surface-card rounded-xl border border-outline p-gutter-md shadow-sm animate-pulse flex items-center justify-between">
+            <div class="h-4 w-28 bg-outline rounded"></div>
+            <div class="h-8 w-24 bg-outline rounded"></div>
+          </div>
+          <div class="bg-surface-card rounded-xl border border-outline p-gutter-md shadow-sm animate-pulse flex items-center justify-between">
+            <div class="h-4 w-28 bg-outline rounded"></div>
+            <div class="h-8 w-24 bg-outline rounded"></div>
+          </div>
+        `;
+        setTimeout(() => renderAttendance(childId, false), 220);
+        return;
+      }
+
+      const rows = ATTENDANCE_DATA[childId] || [];
+      const presentCount = rows.filter(r => !r.absent).length;
+      const absentCount = rows.filter(r => r.absent).length;
+      const summaryEl = document.getElementById('attendance-summary');
+      if (summaryEl) {
+        summaryEl.innerHTML = `
+          <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-success-bg text-success font-label text-label-sm tabular-nums">${presentCount} Present</span>
+          <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-error-bg text-error font-label text-label-sm tabular-nums">${absentCount} Absent</span>
+        `;
+      }
+      if (rows.length === 0) {
+        list.innerHTML = `
+          <div class="bg-surface-card rounded-xl border border-outline p-gutter-lg text-center flex flex-col items-center gap-2">
+            <span class="material-symbols-outlined text-[28px] text-muted-text" aria-hidden="true">event_busy</span>
+            <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">No Attendance Records</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-text">Sample attendance logs will appear here once trips are recorded.</p>
+          </div>
+        `;
+        return;
+      }
+      list.innerHTML = rows.map(row => {
+        if (row.absent) {
+          return `
+            <article class="bg-surface-card rounded-xl border border-outline p-gutter-md shadow-[0_4px_20px_rgba(23,59,87,0.06)] flex items-center justify-between gap-3">
+              <div class="flex flex-col">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">${row.date}</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted-text">${row.day}</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-error-bg text-error font-label text-label-md">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">cancel</span>
+                <span data-design-text-token="label-md">Absent</span>
+              </span>
+            </article>
+          `;
+        }
+        return `
+          <article class="bg-surface-card rounded-xl border border-outline p-gutter-md shadow-[0_4px_20px_rgba(23,59,87,0.06)] flex items-center justify-between gap-3">
+            <div class="flex flex-col">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">${row.date}</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted-text">${row.day}</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="flex flex-col items-center gap-1">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-success-bg text-success">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+                </span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">${row.picked}</span>
+              </div>
+              <div class="w-px h-8 bg-outline"></div>
+              <div class="flex flex-col items-center gap-1">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-warning-bg text-warning">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home_pin</span>
+                </span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">${row.dropped}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    let initialChild = 'rahul';
+    try {
+      const saved = localStorage.getItem('saferide_attendance_child');
+      if (saved && ATTENDANCE_DATA[saved]) initialChild = saved;
+    } catch (e) {}
+    const sel = document.getElementById('attendance-student-select');
+    sel.value = initialChild;
+    sel.onchange = () => renderAttendance(sel.value, true);
+    renderAttendance(initialChild, false);
+  </script>
+
+
+</body></html>

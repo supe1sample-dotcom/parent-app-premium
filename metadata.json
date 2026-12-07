@@ -1,0 +1,6 @@
+{
+  "name": "SafeRide Parent",
+  "description": "Parent school bus tracking app to monitor live bus routes, ETAs, pickup and drop attendance, stop selection, and alerts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
